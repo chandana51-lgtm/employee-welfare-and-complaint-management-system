@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "_macros.html" import badge with context %}
+{% block title %}Complaint submitted{% endblock %}
+{% block content %}
+<div class="card formcard center"><div style="font-size:3rem">&#9989;</div><h1>Complaint submitted</h1>
+<p class="muted">Keep this ID to track your complaint.</p><div class="big-id">{{ c.complaint_id }}</div>
+<p>{{ c.title }}<br>Status: {{ badge(c.status) }}</p>
+{% if eta %}<p class="hint">&#9201; {{ eta }}</p>{% endif %}
+<div class="actions" style="justify-content:center"><a class="btn" href="{{ url_for('complaint_details', cid=c.complaint_id) }}">View details</a><a class="btn alt" href="{{ url_for('dashboard') }}">Back to dashboard</a></div></div>
+{% endblock %}

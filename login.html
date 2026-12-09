@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf with context %}
+{% block title %}Employee login{% endblock %}
+{% block content %}
+<div class="card formcard"><h1>Employee login</h1>
+<form method="post">{{ csrf() }}
+<label for="username">Username</label><input id="username" name="username" autocomplete="username" required autofocus>
+<label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required>
+<div class="actions"><button class="btn" type="submit">Log in</button><a class="btn alt" href="{{ url_for('register') }}">Create account</a></div>
+<p class="hint"><a href="{{ url_for('forgot') }}">Forgot password?</a></p>
+<p class="hint">Administrator? Use the <a href="{{ url_for('admin_login') }}">admin login</a>.</p>
+</form></div>
+{% endblock %}

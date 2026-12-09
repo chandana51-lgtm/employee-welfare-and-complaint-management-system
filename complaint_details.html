@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, pbadge, csrf with context %}
+{% block title %}{{ c.complaint_id }}{% endblock %}
+{% block content %}
+<h1>{{ c.complaint_id }} {{ badge(c.status) }} {{ pbadge(c.priority) }}</h1>
+<div class="grid g2"><div class="card"><h2>{{ c.title }}</h2>
+<p class="muted">{{ c.category }}{% if c.location %} &middot; {{ c.location }}{% endif %}<br>Submitted {{ c.created_at }} &middot; Last update {{ c.updated_at }}</p>
+<p><b>Families affected:</b> <span class="affected">{{ affected }}</span></p>
+{% if eta %}<p class="hint">&#9201; {{ eta }}</p>{% endif %}
+<p style="white-space:pre-wrap">{{ c.description }}</p>
+{% if c.image %}<img class="attach" src="{{ url_for('uploaded_file', filename=c.image) }}" alt="Attachment">{% endif %}</div>
+<div class="card"><h2>Progress</h2><ul class="timeline">
+{% for u in updates %}<li>{{ badge(u.status) }} <span class="muted">{{ u.created_at }} &middot; {{ u.by_name }}</span><br>{{ u.remark or 'Status updated.' }}</li>{% endfor %}
+</ul></div></div>
+{% if can_reopen %}<div class="card"><h2>Problem not solved?</h2><p class="muted">You can reopen this complaint within 7 days of it being resolved.</p>
+<form method="post" action="{{ url_for('reopen', cid=c.complaint_id) }}">{{ csrf() }}<label for="reason">What is still wrong?</label><textarea id="reason" name="reason" maxlength="300" required style="min-height:80px"></textarea>
+<div class="actions"><button class="btn dark" type="submit">Reopen complaint</button></div></form></div>{% endif %}
+{% if c.status == 'Resolved' %}<div class="card"><h2>Your feedback</h2>
+{% if c.rating %}<p>Rating: {{ '&#9733;'|safe * c.rating }}{{ '&#9734;'|safe * (5 - c.rating) }} ({{ c.rating }}/5)</p>{% if c.feedback %}<p>{{ c.feedback }}</p>{% endif %}
+{% else %}<form method="post" action="{{ url_for('feedback', cid=c.complaint_id) }}">{{ csrf() }}
+<label for="rating">How satisfied are you with the solution?</label><select id="rating" name="rating"><option value="5">5 - Very satisfied</option><option value="4">4 - Satisfied</option><option value="3">3 - Okay</option><option value="2">2 - Not satisfied</option><option value="1">1 - Very poor</option></select>
+<label for="comment">Comment (optional)</label><textarea id="comment" name="comment" maxlength="300" style="min-height:80px"></textarea>
+<div class="actions"><button class="btn" type="submit">Send feedback</button></div></form>{% endif %}</div>{% endif %}
+<a class="btn alt" href="{{ url_for('history') }}">Back to history</a>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% macro badge(status) %}<span class="badge s-{{ status|replace(' ','') }}">{{ status }}</span>{% endmacro %}
+{% macro pbadge(p) %}<span class="badge p-{{ p }}">{{ p }}</span>{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}

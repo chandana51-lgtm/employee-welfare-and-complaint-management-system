@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Choose category{% endblock %}
+{% block content %}
+<h1>What is your complaint about?</h1><p class="muted">Choose a category to continue.</p>
+<div class="grid g2">
+  <a class="card choice" href="{{ url_for('complaint_form', slug='workplace') }}"><div class="ico">&#127970;</div><h2>Workplace</h2><p class="muted">Safety, facilities, equipment or other work-area issues.</p></a>
+  <a class="card choice" href="{{ url_for('complaint_form', slug='residential') }}"><div class="ico">&#127969;</div><h2>Residential Area</h2><p class="muted">Water, electricity, repairs, cleanliness or other issues in company quarters.</p></a>
+</div>
+{% endblock %}

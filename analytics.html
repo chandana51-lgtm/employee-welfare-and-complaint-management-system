@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf with context %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<h1>Analytics</h1>
+<div class="grid g4"><div class="card stat"><b>{{ st.total }}</b><span>Total complaints</span></div><div class="card stat r"><b>{{ rate }}%</b><span>Resolution rate</span></div>
+<div class="card stat i"><b>{{ st.avg if st.rated else '-' }}</b><span>Average rating ({{ st.rated }})</span></div><div class="card stat p"><b>{{ reopened }}</b><span>Times reopened</span></div></div>
+<div class="grid g2">
+<div class="card"><h2>By category</h2>{% for b in by_cat %}<div class="hbar"><span>{{ b.label }}</span><div class="track"><i style="width:{{ b.pct }}%"></i></div><b>{{ b.n }}</b></div>{% else %}<p class="muted">No data yet.</p>{% endfor %}</div>
+<div class="card"><h2>By priority</h2>{% for b in by_pri %}<div class="hbar"><span>{{ b.label }}</span><div class="track"><i style="width:{{ b.pct }}%"></i></div><b>{{ b.n }}</b></div>{% endfor %}</div>
+<div class="card"><h2>Problem hotspots (locations)</h2>{% for b in hot %}<div class="hbar"><span>{{ b.label }}</span><div class="track"><i style="width:{{ b.pct }}%"></i></div><b>{{ b.n }}</b></div>{% else %}<p class="muted">Locations appear here when employees fill them in.</p>{% endfor %}</div>
+<div class="card"><h2>Complaints per month</h2>{% for b in monthly %}<div class="hbar"><span>{{ b.label }}</span><div class="track"><i style="width:{{ b.pct }}%"></i></div><b>{{ b.n }}</b></div>{% else %}<p class="muted">No data yet.</p>{% endfor %}</div></div>
+<div class="card"><h2>Average time to resolve</h2>{% for r in res %}<p>{{ r.category }}: <b>{% if r.hrs < 48 %}{{ r.hrs|round(1) }} hours{% else %}{{ (r.hrs / 24)|round(1) }} days{% endif %}</b> <span class="muted">({{ r.n }} resolved)</span></p>{% else %}<p class="muted">Resolve some complaints to see this.</p>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, pbadge with context %}
+{% block title %}Admin overview{% endblock %}
+{% block content %}
+<h1>Admin overview</h1>
+<div class="grid g4">
+  <div class="card stat"><b>{{ counts['Total'] }}</b><span>Total complaints</span></div>
+  <div class="card stat p"><b>{{ counts['Pending'] }}</b><span>Pending</span></div>
+  <div class="card stat i"><b>{{ counts['In Progress'] }}</b><span>In Progress</span></div>
+  <div class="card stat r"><b>{{ counts['Resolved'] }}</b><span>Resolved</span></div>
+</div>
+<div class="grid g3">
+  <div class="card stat"><b>{{ extra.urgent or 0 }}</b><span>Urgent complaints still open</span></div>
+  <div class="card stat p"><b>{{ extra.overdue or 0 }}</b><span>Overdue (Pending more than 3 days)</span></div>
+  <div class="card stat r"><b>{{ extra.avg_rating if extra.rated else '-' }}</b><span>Average employee rating ({{ extra.rated }} given)</span></div>
+</div>
+<div class="card"><h2>Most widespread open problems</h2>
+{% for w in wide %}<p><span class="affected">{{ w.affected }} families</span> &middot; <a href="{{ url_for('admin_complaint', cid=w.complaint_id) }}">{{ w.complaint_id }}</a> {{ w.title }} <span class="muted">({{ w.category }})</span></p>
+{% else %}<p class="muted">No shared problems yet. Residents can tap &ldquo;Me too&rdquo; on a neighbour&rsquo;s complaint.</p>{% endfor %}</div>
+<div class="grid g2">
+<div class="card"><h2>Category summary</h2>
+{% for k in cats %}<p><b>{{ k.category }}</b> &middot; {{ k.total }} total</p>
+<div class="bar" title="Pending / In Progress / Resolved"><i style="width:{{ k.pending*100/k.total }}%"></i><i style="width:{{ k.progress*100/k.total }}%"></i><i style="width:{{ k.resolved*100/k.total }}%"></i></div>
+<span class="hint">{{ k.pending }} pending, {{ k.progress }} in progress, {{ k.resolved }} resolved</span>
+{% else %}<p class="muted">No complaints yet.</p>{% endfor %}</div>
+<div class="card"><h2>Recent complaints</h2>
+{% if recent %}<div class="table-wrap"><table>{% for c in recent %}<tr><td><a href="{{ url_for('admin_complaint', cid=c.complaint_id) }}">{{ c.complaint_id }}</a><br><span class="hint">{{ c.emp_name }}</span></td><td>{{ c.title }}</td><td>{{ pbadge(c.priority) }} {{ badge(c.status) }}{% if c.overdue %} <span class="badge overdue">Overdue</span>{% endif %}</td></tr>{% endfor %}</table></div>{% else %}<p class="muted">Nothing submitted yet.</p>{% endif %}
+<a class="btn sm" href="{{ url_for('admin_complaints') }}">Manage all</a></div></div>
+{% endblock %}

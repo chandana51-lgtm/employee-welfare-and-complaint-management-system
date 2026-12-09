@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf with context %}
+{% block title %}Account{% endblock %}
+{% block content %}
+<h1>My account</h1><div class="grid g2">
+<div class="card"><h2>Email for alerts</h2><p class="muted">Used for status emails and password reset.</p>
+<form method="post">{{ csrf() }}<input type="hidden" name="action" value="email"><label for="email">Email</label><input id="email" type="email" name="email" value="{{ user.email or '' }}">
+<div class="actions"><button class="btn" type="submit">Save email</button></div></form></div>
+<div class="card"><h2>Change password</h2><form method="post">{{ csrf() }}<input type="hidden" name="action" value="password">
+<label for="current">Current password</label><input id="current" type="password" name="current" autocomplete="current-password" required>
+<label for="new">New password</label><input id="new" type="password" name="new" autocomplete="new-password" required><span class="hint">At least 8 characters.</span>
+<label for="confirm">Confirm new password</label><input id="confirm" type="password" name="confirm" autocomplete="new-password" required>
+<div class="actions"><button class="btn dark" type="submit">Change password</button></div></form></div></div>
+{% endblock %}

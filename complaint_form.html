@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf with context %}
+{% block title %}New complaint{% endblock %}
+{% block content %}
+<div class="card formcard wide"><h1>New complaint</h1>
+<p>Category: <span class="badge s-InProgress">{{ category }}</span> <a href="{{ url_for('complaint_type') }}">Change</a></p>
+{% if similar %}<div class="card" style="background:#fff8e6"><h2>&#128269; Neighbours already reported something similar</h2>
+<p class="muted">If it is the same problem, tap <b>Me too</b> instead. If yours is different, submit it below (choose your image again if you had one).</p>
+{% for s in similar %}<div class="actions" style="justify-content:space-between;align-items:center"><span><b>{{ s.title }}</b><br><span class="hint">{{ s.location or 'no location' }} &middot; {{ s.affected }} affected</span></span>
+<form method="post" action="{{ url_for('community_join', cid=s.complaint_id) }}">{{ csrf() }}<button class="btn sm" type="submit">Me too</button></form></div>{% endfor %}</div>{% endif %}
+<form method="post" enctype="multipart/form-data">{{ csrf() }}{% if similar %}<input type="hidden" name="confirm_new" value="1">{% endif %}
+<label for="title">Complaint title</label><input id="title" name="title" value="{{ f.title }}" maxlength="100" required>
+<label for="description">Detailed description</label><textarea id="description" name="description" maxlength="2000" required>{{ f.description }}</textarea><span class="hint" id="count"></span>
+<label for="location">Location (optional)</label><input id="location" name="location" value="{{ f.location }}" maxlength="100" placeholder="e.g. Block C, Quarter 12">
+<label for="priority">Priority</label><select id="priority" name="priority">{% for p in ['Low','Medium','High','Urgent'] %}<option {{ 'selected' if p == (f.priority or 'Medium') }}>{{ p }}</option>{% endfor %}</select><span class="hint">Use Urgent only for safety, water or electricity problems.</span>
+<label for="image">Image attachment (optional)</label><input id="image" type="file" name="image" accept="image/png,image/jpeg"><span class="hint">PNG or JPG, up to 2 MB.</span>
+<div class="actions"><button class="btn" type="submit">{{ "My problem is different - submit anyway" if similar else "Submit complaint" }}</button><a class="btn alt" href="{{ url_for('dashboard') }}">Cancel</a></div>
+</form></div>
+{% endblock %}

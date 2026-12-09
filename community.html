@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, pbadge, csrf with context %}
+{% block title %}Community{% endblock %}
+{% block content %}
+<h1>Community complaints</h1>
+<p class="muted">Facing the same problem as a neighbour? Tap <b>Me too</b> instead of filing it again. The admin then sees how many families are affected. Names and descriptions are never shown here.</p>
+<div class="card"><form class="filters" method="get"><div><label for="q">Search title or location</label><input id="q" name="q" value="{{ q }}"></div><div><button class="btn" type="submit">Search</button> {% if q %}<a class="btn alt" href="{{ url_for('community') }}">Clear</a>{% endif %}</div></form></div>
+<div class="grid g2">
+{% for c in rows %}<div class="card">
+<div>{{ badge(c.status) }} {{ pbadge(c.priority) }}</div>
+<h2 style="margin-top:.5rem">{{ c.title }}</h2>
+<p class="muted">{{ c.category }}{% if c.location %} &middot; {{ c.location }}{% endif %}<br>Reported {{ c.created_at[:10] }}</p>
+<p><span class="affected">{{ c.affected }}</span> {{ 'family' if c.affected == 1 else 'families' }} affected</p>
+{% if c.joined %}<form method="post" action="{{ url_for('community_leave', cid=c.complaint_id) }}">{{ csrf() }}<button class="btn sm alt" type="submit">&#10003; You are affected (undo)</button></form>
+{% else %}<form method="post" action="{{ url_for('community_join', cid=c.complaint_id) }}">{{ csrf() }}<button class="btn sm" type="submit">Me too, I&rsquo;m affected</button></form>{% endif %}
+</div>
+{% else %}<div class="card"><p class="muted">No open complaints from neighbours right now.</p></div>{% endfor %}
+</div>
+{% endblock %}

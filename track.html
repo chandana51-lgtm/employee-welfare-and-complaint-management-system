@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import badge with context %}
+{% block title %}Track complaints{% endblock %}
+{% block content %}
+<h1>Track my complaints</h1>
+<div class="card"><form class="filters" method="get"><div><label for="q">Search by complaint ID</label><input id="q" name="q" value="{{ q }}" placeholder="CMP-2026-0001"></div><div><button class="btn" type="submit">Search</button> {% if q %}<a class="btn alt" href="{{ url_for('track') }}">Clear</a>{% endif %}</div></form></div>
+<div class="card">{% if rows %}<div class="table-wrap"><table>
+<tr><th>ID</th><th>Category</th><th>Title</th><th>Submitted</th><th>Status</th><th>Admin remark</th><th>Last update</th></tr>
+{% for c in rows %}<tr><td><a href="{{ url_for('complaint_details', cid=c.complaint_id) }}">{{ c.complaint_id }}</a></td><td>{{ c.category }}</td><td>{{ c.title }}</td><td>{{ c.created_at[:10] }}</td><td>{{ badge(c.status) }}</td><td>{{ c.latest_remark or '-' }}</td><td>{{ c.updated_at }}</td></tr>{% endfor %}
+</table></div>{% else %}<p class="muted">{% if q %}No complaint of yours matches "{{ q }}".{% else %}You have not submitted any complaints yet.{% endif %}</p>{% endif %}</div>
+{% if joined %}<div class="card"><h2>Complaints I joined with &ldquo;Me too&rdquo;</h2><div class="table-wrap"><table>
+<tr><th>ID</th><th>Category</th><th>Title</th><th>Status</th><th>Admin remark</th><th>Last update</th></tr>
+{% for c in joined %}<tr><td>{{ c.complaint_id }}</td><td>{{ c.category }}</td><td>{{ c.title }}</td><td>{{ badge(c.status) }}</td><td>{{ c.latest_remark or '-' }}</td><td>{{ c.updated_at }}</td></tr>{% endfor %}
+</table></div></div>{% endif %}
+{% endblock %}

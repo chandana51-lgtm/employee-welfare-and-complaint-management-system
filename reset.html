@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf with context %}
+{% block title %}Set new password{% endblock %}
+{% block content %}
+<div class="card formcard"><h1>Set a new password</h1>
+<form method="post">{{ csrf() }}<label for="new">New password</label><input id="new" type="password" name="new" autocomplete="new-password" required autofocus><span class="hint">At least 8 characters.</span>
+<label for="confirm">Confirm password</label><input id="confirm" type="password" name="confirm" autocomplete="new-password" required>
+<div class="actions"><button class="btn" type="submit">Save password</button></div></form></div>
+{% endblock %}

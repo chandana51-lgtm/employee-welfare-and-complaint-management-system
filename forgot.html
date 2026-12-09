@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf with context %}
+{% block title %}Forgot password{% endblock %}
+{% block content %}
+<div class="card formcard"><h1>Forgot password</h1><p class="muted">Enter your username. If an email is saved on the account, we send a reset link valid for 1 hour.</p>
+<form method="post">{{ csrf() }}<label for="username">Username</label><input id="username" name="username" required autofocus>
+<div class="actions"><button class="btn" type="submit">Send reset link</button><a class="btn alt" href="{{ url_for('login') }}">Back to login</a></div></form></div>
+{% endblock %}

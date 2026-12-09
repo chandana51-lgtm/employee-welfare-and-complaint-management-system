@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Employee Welfare &amp; Complaint Management System</h1>
+  <p>Your concerns matter. Submit, track and resolve complaints with ease.</p>
+  <div class="actions">
+    {% if session.role == 'employee' %}<a class="btn" href="{{ url_for('dashboard') }}">Go to my dashboard</a>
+    {% elif session.role == 'admin' %}<a class="btn" href="{{ url_for('admin_dashboard') }}">Go to admin overview</a>
+    {% else %}<a class="btn" href="{{ url_for('login') }}">Employee login</a><a class="btn alt" href="{{ url_for('register') }}">Create account</a>{% endif %}
+  </div>
+</section>
+<div class="grid g3">
+  <div class="card"><h2>&#127970; Workplace</h2><p class="muted">Report issues in your work area without travelling to an office.</p></div>
+  <div class="card"><h2>&#127969; Residential area</h2><p class="muted">Raise concerns about company quarters from home.</p></div>
+  <div class="card"><h2>&#9989; Track progress</h2><p class="muted">See each status change and remark as it happens.</p></div>
+</div>
+<div class="card"><b>About this prototype:</b> built for a college Academic Entrepreneurship Project for Rajashree Cement Works, Malkhed, Kalaburagi (client: Srikant S). It uses sample data only.</div>
+{% endblock %}

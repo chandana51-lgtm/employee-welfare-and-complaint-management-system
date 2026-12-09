@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_macros.html" import badge with context %}
+{% block title %}My dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ session.name }}</h1>
+<p class="muted">Your concerns matter. Submit, track and resolve complaints with ease.</p>
+<div class="grid g4">
+  <div class="card stat"><b>{{ counts['Total'] }}</b><span>Total submitted</span></div>
+  <div class="card stat p"><b>{{ counts['Pending'] }}</b><span>Pending</span></div>
+  <div class="card stat i"><b>{{ counts['In Progress'] }}</b><span>In Progress</span></div>
+  <div class="card stat r"><b>{{ counts['Resolved'] }}</b><span>Resolved</span></div>
+</div>
+<div class="actions"><a class="btn" href="{{ url_for('complaint_type') }}">Submit new complaint</a><a class="btn alt" href="{{ url_for('track') }}">Track my complaints</a></div>
+<div class="card"><h2>Recent complaints</h2>
+{% if recent %}<div class="table-wrap"><table><tr><th>ID</th><th>Title</th><th>Category</th><th>Date</th><th>Status</th></tr>
+{% for c in recent %}<tr><td><a href="{{ url_for('complaint_details', cid=c.complaint_id) }}">{{ c.complaint_id }}</a></td><td>{{ c.title }}</td><td>{{ c.category }}</td><td>{{ c.created_at[:10] }}</td><td>{{ badge(c.status) }}</td></tr>{% endfor %}
+</table></div>{% else %}<p class="muted">No complaints yet. Submit your first one to get started.</p>{% endif %}</div>
+{% endblock %}

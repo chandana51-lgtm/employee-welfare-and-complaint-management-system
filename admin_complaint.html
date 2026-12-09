@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, pbadge, csrf with context %}
+{% block title %}{{ c.complaint_id }}{% endblock %}
+{% block content %}
+<h1>{{ c.complaint_id }} {{ badge(c.status) }} {{ pbadge(c.priority) }}{% if c.overdue %} <span class="badge overdue">Overdue</span>{% endif %}</h1>
+<div class="grid g2"><div class="card"><h2>{{ c.title }}</h2>
+<p class="muted">{{ c.category }}{% if c.location %} &middot; {{ c.location }}{% endif %}<br>By {{ c.emp_name }} (ID {{ c.employee_id }}){% if c.contact %} &middot; {{ c.contact }}{% endif %}<br>Submitted {{ c.created_at }}</p>
+<p><b>Families affected:</b> {{ c.affected }}</p>
+<p style="white-space:pre-wrap">{{ c.description }}</p>
+{% if c.rating %}<p><b>Employee rating:</b> {{ c.rating }}/5{% if c.feedback %} &middot; {{ c.feedback }}{% endif %}</p>{% endif %}
+{% if c.image %}<img class="attach" src="{{ url_for('uploaded_file', filename=c.image) }}" alt="Attachment">{% endif %}</div>
+<div class="card"><h2>Update complaint</h2>
+<form method="post" id="updateForm">{{ csrf() }}
+<label for="status">Status</label><select id="status" name="status">{% for s in statuses %}<option {{ 'selected' if s==c.status }}>{{ s }}</option>{% endfor %}</select>
+<label for="remark">Administrator remark</label><textarea id="remark" name="remark" maxlength="500" style="min-height:100px"></textarea>
+<div class="actions"><button class="btn" type="submit">Save update</button><a class="btn alt" href="{{ url_for('admin_complaints') }}">Back</a></div></form>
+<h2>History</h2><ul class="timeline">{% for u in updates %}<li>{{ badge(u.status) }} <span class="muted">{{ u.created_at }} &middot; {{ u.by_name }}</span><br>{{ u.remark or 'Status updated.' }}</li>{% endfor %}</ul></div></div>
+{% endblock %}

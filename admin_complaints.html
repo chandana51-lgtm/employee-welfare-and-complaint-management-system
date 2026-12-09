@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, pbadge with context %}
+{% block title %}Manage complaints{% endblock %}
+{% block content %}
+<h1>All complaints</h1>
+<div class="card"><form class="filters" method="get">
+<div><label for="q">Search ID or title</label><input id="q" name="q" value="{{ q }}"></div>
+<div><label for="category">Category</label><select id="category" name="category"><option value="">All</option>{% for x in categories %}<option {{ 'selected' if x==cat }}>{{ x }}</option>{% endfor %}</select></div>
+<div><label for="status">Status</label><select id="status" name="status"><option value="">All</option>{% for x in statuses %}<option {{ 'selected' if x==status }}>{{ x }}</option>{% endfor %}</select></div>
+<div><label for="priority">Priority</label><select id="priority" name="priority"><option value="">All</option>{% for x in priorities %}<option {{ 'selected' if x==pr }}>{{ x }}</option>{% endfor %}</select></div>
+<div><button class="btn" type="submit">Filter</button> <a class="btn alt" href="{{ url_for('admin_complaints') }}">Reset</a></div></form></div>
+<div class="actions"><a class="btn alt sm" href="{{ url_for('admin_export') }}">Download all as CSV (Excel)</a></div>
+<div class="card">{% if rows %}<div class="table-wrap"><table>
+<tr><th>ID</th><th>Employee</th><th>Category</th><th>Priority</th><th>Affected</th><th>Title</th><th>Date</th><th>Status</th><th></th></tr>
+{% for c in rows %}<tr><td>{{ c.complaint_id }}</td><td>{{ c.emp_name }}</td><td>{{ c.category }}</td><td>{{ pbadge(c.priority) }}</td><td><b>{{ c.affected }}</b></td><td>{{ c.title }}</td><td>{{ c.created_at[:10] }}</td><td>{{ badge(c.status) }}{% if c.overdue %} <span class="badge overdue">Overdue</span>{% endif %}</td><td><a class="btn sm" href="{{ url_for('admin_complaint', cid=c.complaint_id) }}">Open</a></td></tr>{% endfor %}
+</table></div>{% else %}<p class="muted">No complaints match these filters.</p>{% endif %}</div>
+{% endblock %}
